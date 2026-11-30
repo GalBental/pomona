@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POMONA — Catering en display para eventos, reuniones y regalos en Madrid</title>
+<meta name="description" content="Un expositor en gradas con copas y boles de fruta, frutos secos o gominolas, y palillos para pinchar. Llega montado, sin camareros ni montaje. Reparto en toda la Comunidad de Madrid.">
+<meta name="theme-color" content="#FAF5EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --oro: #8A6A1E;
+    --oro-claro: #C9A24A;
+    --oro-texto: #7A5C14;
+    --tinta: #2B2418;
+    --crema: #FAF5EA;
+    --tostada: #F1E8D6;
+    --verde: #2F4A2B;
+    --verde-hoja: #5E7D4A;
+    --linea: rgba(138, 106, 30, .32);
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ancho: 1120px;
+    --margen: clamp(20px, 5vw, 48px);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--tinta);
+    font: 400 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.08; margin: 0; letter-spacing: -.01em; }
+  h1 { font-size: clamp(44px, 8.2vw, 88px); letter-spacing: -.02em; }
+  h2 { font-size: clamp(32px, 4.6vw, 52px); }
+  h3 { font-size: clamp(25px, 2.6vw, 31px); }
+  p { margin: 0; }
+  .wrap { max-width: var(--ancho); margin: 0 auto; padding: 0 var(--margen); }
+  .rotulo {
+    font: 500 12.5px/1 var(--sans);
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: var(--oro-texto);
+  }
+  :focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+
+  /* Botones */
+  .boton {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 52px; padding: 0 28px;
+    font: 500 16px/1 var(--sans); letter-spacing: .02em;
+    text-decoration: none; border: 1px solid var(--verde); border-radius: 2px;
+    background: var(--verde); color: var(--crema);
+    cursor: pointer; touch-action: manipulation;
+    transition: transform .16s ease-out, background-color .16s ease-out;
+  }
+  .boton:active { transform: scale(.98); }
+  .boton.linea { background: transparent; color: var(--verde); }
+  @media (hover: hover) and (pointer: fine) {
+    .boton:hover { background: #24391f; }
+    .boton.linea:hover { background: rgba(47, 74, 43, .07); }
+  }
+
+  /* Cabecera */
+  header.sitio { padding: 20px 0; }
+  header.sitio .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .marca { display: inline-flex; align-items: center; text-decoration: none; }
+  .marca img { height: 40px; width: auto; }
+  @media (min-width: 760px) { header.sitio .marca img { height: 50px; } }
+  .marca .texto {
+    font: 600 30px/1 var(--serif); letter-spacing: .08em; color: var(--oro);
+  }
+  header.sitio nav { display: flex; align-items: center; gap: 28px; font-size: 15.5px; }
+  header.sitio nav a { text-decoration: none; }
+  header.sitio nav a.enlace { display: none; }
+  header.sitio nav .boton { min-height: 44px; padding: 0 20px; font-size: 15px; }
+  @media (min-width: 760px) { header.sitio nav a.enlace { display: inline; } }
+  @media (hover: hover) and (pointer: fine) {
+    header.sitio nav a.enlace:hover { color: var(--oro-texto); }
+  }
+
+  /* Fotos y huecos de foto */
+  .foto { margin: 0; position: relative; background: var(--tostada); overflow: hidden; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .foto:not(:has(img))::before {
+    content: ""; position: absolute; inset: 14px;
+    border: 1px solid var(--linea); border-radius: inherit;
+  }
+  .foto:not(:has(img))::after {
+    content: attr(data-hueco);
+    position: absolute; inset: 0; display: grid; place-items: center;
+    padding: 36px; text-align: center;
+    font: 500 12px/1.6 var(--sans); letter-spacing: .18em; text-transform: uppercase;
+    color: var(--oro-texto);
+  }
+  .arco { border-radius: 999px 999px 0 0; }
+
+  /* Portada */
+  .portada { padding: clamp(28px, 6vw, 72px) 0 clamp(64px, 9vw, 120px); }
+  .portada .wrap { display: grid; gap: clamp(36px, 6vw, 72px); align-items: end; }
+  .portada h1 { margin-top: 22px; }
+  .portada .entrada { margin-top: 26px; max-width: 30em; font-size: clamp(18px, 1.7vw, 20.5px); line-height: 1.55; }
+  .portada .acciones { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .portada .foto { aspect-ratio: 4 / 5; max-width: 460px; width: 100%; justify-self: center; }
+  @media (min-width: 900px) {
+    .portada .wrap { grid-template-columns: 1.15fr .85fr; }
+    .portada .wrap:not(:has(.foto)) { grid-template-columns: 1fr; }
+    .portada .foto { justify-self: end; }
+  }
+
+  /* Tres razones */
+  .razones { border-top: 1px solid var(--linea); }
+  .razones ol { list-style: none; margin: 0; padding: 0; display: grid; }
+  .razones li { padding: clamp(28px, 4vw, 44px) 0; border-bottom: 1px solid var(--linea); display: grid; gap: 10px; }
+  .razones .num { font: 500 22px/1 var(--serif); color: var(--oro); }
+  .razones p { max-width: 34em; }
+  @media (min-width: 900px) {
+    .razones ol { grid-template-columns: repeat(3, 1fr); }
+    .razones li { padding-right: 40px; border-bottom: 0; }
+    .razones li + li { padding-left: 40px; border-left: 1px solid var(--linea); }
+  }
+
+  /* Qué lleva */
+  .lleva { padding: clamp(72px, 10vw, 136px) 0; }
+  .lleva h2 { margin-top: 18px; max-width: 16em; }
+  .catalogo { list-style: none; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; display: grid; gap: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 48px); }
+  .catalogo img { width: 100%; height: auto; aspect-ratio: 4 / 3; background: var(--tostada); }
+  .catalogo h3 { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linea); }
+  .catalogo p { margin-top: 6px; max-width: 28em; }
+  @media (min-width: 700px) { .catalogo { grid-template-columns: 1fr 1fr; } }
+  .nota-imagen { margin-top: 28px; font-size: 14px; color: #5c5243; }
+
+  /* Cómo se pide */
+  .pasos { background: var(--verde); color: var(--crema); padding: clamp(72px, 10vw, 128px) 0; }
+  .pasos .rotulo { color: var(--oro-claro); }
+  .pasos h2 { margin-top: 18px; max-width: 14em; }
+  .pasos ol { list-style: none; margin: clamp(40px, 6vw, 64px) 0 0; padding: 0; display: grid; gap: 36px; counter-reset: paso; }
+  .pasos li { counter-increment: paso; padding-top: 22px; border-top: 1px solid rgba(201, 162, 74, .5); }
+  .pasos li::before { content: counter(paso) "."; display: block; font: 500 40px/1 var(--serif); color: var(--oro-claro); margin-bottom: 14px; }
+  .pasos h3 { margin-bottom: 8px; }
+  .pasos li p { color: rgba(250, 245, 234, .86); max-width: 26em; }
+  @media (min-width: 900px) { .pasos ol { grid-template-columns: repeat(3, 1fr); gap: 48px; } }
+
+  /* Datos prácticos */
+  .datos { padding: clamp(72px, 10vw, 128px) 0; }
+  .datos .wrap { display: grid; gap: clamp(32px, 5vw, 72px); }
+  .datos h2 { margin-top: 18px; }
+  .datos .nota { margin-top: 20px; max-width: 26em; }
+  .datos dl { margin: 0; border-bottom: 1px solid var(--linea); }
+  .datos dl > div { padding: 20px 0; border-top: 1px solid var(--linea); display: grid; gap: 4px; }
+  .datos dt { font: 500 12.5px/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--oro-texto); }
+  .datos dd { margin: 0; font-size: 18.5px; }
+  @media (min-width: 900px) {
+    .datos .wrap { grid-template-columns: .8fr 1.2fr; }
+    .datos dl > div { grid-template-columns: 11em 1fr; gap: 24px; align-items: baseline; }
+  }
+
+  /* Presupuesto */
+  .presupuesto { background: var(--tostada); padding: clamp(72px, 10vw, 128px) 0; }
+  .presupuesto .wrap { display: grid; gap: clamp(36px, 6vw, 80px); }
+  .presupuesto h2 { margin-top: 18px; }
+  .presupuesto .intro p { margin-top: 20px; max-width: 26em; }
+  .presupuesto .directo { margin-top: 28px; font-size: 18px; }
+  .presupuesto .directo a { color: var(--verde); text-underline-offset: 4px; }
+  form { display: grid; gap: 20px; }
+  .campo { display: grid; gap: 8px; }
+  .dos { display: grid; gap: 20px; }
+  @media (min-width: 560px) { .dos { grid-template-columns: 1fr 1fr; } }
+  label, legend { font: 500 15px/1.3 var(--sans); padding: 0; }
+  label small, legend small { font-weight: 400; color: #5c5243; }
+  input[type="text"], input[type="date"], input[type="number"], textarea {
+    width: 100%; min-height: 52px; padding: 13px 14px;
+    font: 400 16px/1.4 var(--sans); color: var(--tinta);
+    background: #fffdf8; border: 1px solid #b9a77d; border-radius: 2px;
+    -webkit-appearance: none; appearance: none;
+  }
+  textarea { min-height: 104px; resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--verde); outline-offset: 1px; border-color: var(--verde); }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .opciones { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .opciones label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; font-size: 16.5px; cursor: pointer; }
+  .opciones input { width: 20px; height: 20px; accent-color: var(--verde); margin: 0; }
+  .envios { display: grid; gap: 10px; margin-top: 4px; }
+  .envios .boton { width: 100%; }
+  @media (min-width: 560px) { .envios { grid-template-columns: 1fr 1fr; } }
+  .aviso { font-size: 14.5px; color: #5c5243; }
+  .error { font-size: 15px; color: #8a231f; min-height: 1.5em; }
+  @media (min-width: 900px) { .presupuesto .wrap { grid-template-columns: .8fr 1.2fr; } }
+
+  /* Pie */
+  footer { padding: clamp(56px, 8vw, 88px) 0 calc(44px + env(safe-area-inset-bottom)); font-size: 15px; text-align: center; }
+  footer .wrap { display: grid; gap: 22px; justify-items: center; }
+  footer .marca img { height: auto; width: min(320px, 78vw); }
+  footer .lineas { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; color: #5c5243; }
+  footer .lineas a { text-underline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .boton { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="sitio">
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="POMONA, inicio">
+      <img src="assets/logo.png" alt="POMONA" onerror="this.outerHTML='<span class=&quot;texto&quot;>POMONA</span>'">
+    </a>
+    <nav aria-label="Principal">
+      <a class="enlace" href="#que-lleva">Los displays</a>
+      <a class="enlace" href="#como-se-pide">Cómo se pide</a>
+      <a class="boton" href="#presupuesto">Pide presupuesto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="wrap">
+      <div>
+        <p class="rotulo">Eventos · Reuniones · Regalos · Comunidad de Madrid</p>
+        <h1>Catering que llega hecho.</h1>
+        <p class="entrada">Un expositor en gradas con copas y boles de fruta, frutos secos o gominolas, y palillos para pinchar. Lo dejamos en la mesa y, a partir de ahí, funciona solo.</p>
+        <div class="acciones">
+          <a class="boton" href="#presupuesto">Pide presupuesto</a>
+          <a class="boton linea" href="#como-se-pide">Cómo se pide</a>
+        </div>
+      </div>
+      <figure class="foto arco" data-hueco="Foto · display completo, de frente">
+        <img src="assets/display-frente.jpg" alt="Display de POMONA: gradas con copas y boles de fruta ordenados por colores" onerror="this.closest('figure').remove()">
+      </figure>
+    </div>
+  </section>
+
+  <section class="razones" aria-label="Por qué POMONA">
+    <div class="wrap">
+      <ol>
+        <li>
+          <span class="num">I</span>
+          <h3>Llega montado</h3>
+          <p>Sin camareros, sin montaje y sin recibir a personal externo en la oficina. Se coloca en la mesa y ya está.</p>
+        </li>
+        <li>
+          <span class="num">II</span>
+          <h3>Se sirve solo</h3>
+          <p>Cada invitado pincha lo que quiere con su palillo. Nadie sirve, nadie corta y no hacen falta platos ni cubiertos.</p>
+        </li>
+        <li>
+          <span class="num">III</span>
+          <h3>Se ve bien en la mesa</h3>
+          <p>Gradas, colores ordenados y un cartelito en cada variedad. La presentación de un catering cuidado.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lleva" id="que-lleva">
+    <div class="wrap">
+      <p class="rotulo">Los displays</p>
+      <h2>Cuatro displays. Copas y boles en gradas, con palillos para pinchar.</h2>
+      <ul class="catalogo">
+        <li>
+          <img src="assets/display-fruta.jpg" alt="Display de fruta de POMONA: gradas con copas y boles de fruta cortada" width="1200" height="900" loading="lazy" onerror="this.remove()">
+          <h3>Fruta</h3>
+          <p>Fruta cortada en copas y boles, ordenada por colores.</p>
+        </li>
+        <li>
+          <img src="assets/display-chuches.jpg" alt="Display de gominolas de POMONA: gradas con copas y boles de gominolas variadas" width="1200" height="900" loading="lazy" onerror="this.remove()">
+          <h3>Gominolas</h3>
+          <p>Gominolas variadas en copas y boles.</p>
+        </li>
+        <li>
+          <img src="assets/display-frutos-secos.jpg" alt="Display de frutos secos de POMONA: gradas con copas y boles de frutos secos" width="1200" height="900" loading="lazy" onerror="this.remove()">
+          <h3>Frutos secos</h3>
+          <p>Frutos secos en copas y boles, cada variedad por separado.</p>
+        </li>
+        <li>
+          <img src="assets/display-mix.jpg" alt="Display mix de POMONA: fruta, frutos secos y gominolas en el mismo expositor" width="1200" height="900" loading="lazy" onerror="this.remove()">
+          <h3>Mix</h3>
+          <p>Fruta, frutos secos y gominolas en el mismo expositor.</p>
+        </li>
+      </ul>
+      <p class="nota-imagen">Imágenes orientativas. Cada display se prepara para el evento.</p>
+    </div>
+  </section>
+
+  <section class="pasos" id="como-se-pide">
+    <div class="wrap">
+      <p class="rotulo">Cómo se pide</p>
+      <h2>Tres pasos, con 48 horas de antelación.</h2>
+      <ol>
+        <li>
+          <h3>Nos dices qué necesitas</h3>
+          <p>Qué día, dónde y qué te interesa. Con eso basta para empezar.</p>
+        </li>
+        <li>
+          <h3>Te enviamos el presupuesto</h3>
+          <p>Con lo que lleva el display y el precio, antes de que confirmes nada.</p>
+        </li>
+        <li>
+          <h3>Lo entregamos montado</h3>
+          <p>Llega listo para la mesa. El expositor es desechable: no hay que devolver nada.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="datos">
+    <div class="wrap">
+      <div>
+        <p class="rotulo">Datos prácticos</p>
+        <h2>Lo que conviene saber antes de pedir.</h2>
+        <p class="nota">¿Organizas eventos o tienes un catering? El display también se puede añadir a tu servicio. Escríbenos y lo vemos.</p>
+      </div>
+      <dl>
+        <div><dt>Zona</dt><dd>Toda la Comunidad de Madrid.</dd></div>
+        <div><dt>Antelación</dt><dd>48 horas como mínimo.</dd></div>
+        <div><dt>Personal</dt><dd>Ninguno. No hay camareros ni montaje.</dd></div>
+        <div><dt>Expositor</dt><dd>Desechable. No se recoge ni se devuelve.</dd></div>
+        <div><dt>Para</dt><dd>Reuniones, eventos de empresa, celebraciones y regalos.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="presupuesto" id="presupuesto">
+    <div class="wrap">
+      <div class="intro">
+        <p class="rotulo">Presupuesto</p>
+        <h2>¿Qué día y dónde?</h2>
+        <p>Rellena estos datos y elige cómo enviarlos: por WhatsApp o por email. El mensaje sale ya escrito y te contestamos con el presupuesto.</p>
+        <p class="directo">O escríbenos directamente:<br><a href="https://wa.me/34639762090">WhatsApp 639 762 090</a><span id="email-directo" hidden><br><a id="enlace-email" href="#"></a></span></p>
+      </div>
+
+      <form id="form-presupuesto" novalidate>
+        <div class="campo">
+          <label for="fecha">Fecha del evento</label>
+          <input type="date" id="fecha" name="fecha" required>
+        </div>
+        <div class="campo">
+          <label for="direccion">Dirección de entrega <small>(solo Comunidad de Madrid)</small></label>
+          <input type="text" id="direccion" name="direccion" autocomplete="street-address" placeholder="Calle, número, código postal y municipio" required>
+        </div>
+        <fieldset>
+          <legend>Qué te interesa</legend>
+          <div class="opciones">
+            <label><input type="checkbox" name="linea" value="Fruta"> Fruta</label>
+            <label><input type="checkbox" name="linea" value="Frutos secos"> Frutos secos</label>
+            <label><input type="checkbox" name="linea" value="Gominolas"> Gominolas</label>
+            <label><input type="checkbox" name="linea" value="Mix (fruta, frutos secos y gominolas)"> Mix <small>(fruta, frutos secos y gominolas)</small></label>
+          </div>
+        </fieldset>
+        <div class="dos">
+          <div class="campo">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="empresa">Empresa <small>(opcional)</small></label>
+            <input type="text" id="empresa" name="empresa" autocomplete="organization">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="notas">Alergias u otros detalles <small>(opcional)</small></label>
+          <textarea id="notas" name="notas"></textarea>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <div class="envios">
+          <button class="boton" type="submit" value="whatsapp">Enviar por WhatsApp</button>
+          <button class="boton linea" type="submit" value="email">Enviar por email</button>
+        </div>
+        <p class="aviso">Esta página no guarda tus datos: solo prepara el mensaje, que envías tú desde tu WhatsApp o tu correo.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="marca" href="#" aria-label="POMONA, inicio">
+      <img src="assets/logo-diosa.png" alt="POMONA, con la diosa Pomona coronada de frutas" width="1037" height="498" loading="lazy">
+    </a>
+    <div class="lineas">
+      <span>Catering en display · Comunidad de Madrid</span>
+      <a href="https://wa.me/34639762090">WhatsApp 639 762 090</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var WHATSAPP = '34639762090';
+  // PENDIENTE: poner aquí la dirección del Gmail de POMONA cuando exista, p. ej. 'pomonamadrid@gmail.com'
+  var EMAIL = '';
+
+  if (EMAIL) {
+    var enlace = document.getElementById('enlace-email');
+    enlace.href = 'mailto:' + EMAIL;
+    enlace.textContent = EMAIL;
+    document.getElementById('email-directo').hidden = false;
+  }
+
+  var form = document.getElementById('form-presupuesto');
+  var fecha = document.getElementById('fecha');
+  var error = document.getElementById('error');
+
+  // Antelación mínima: 48 horas
+  var min = new Date();
+  min.setDate(min.getDate() + 2);
+  var iso = min.getFullYear() + '-' + String(min.getMonth() + 1).padStart(2, '0') + '-' + String(min.getDate()).padStart(2, '0');
+  fecha.min = iso;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    error.textContent = '';
+    var d = new FormData(form);
+    var faltan = [];
+    if (!d.get('fecha')) faltan.push('la fecha');
+    if (!String(d.get('direccion')).trim()) faltan.push('la dirección de entrega');
+    if (!String(d.get('nombre')).trim()) faltan.push('tu nombre');
+    if (faltan.length) {
+      error.textContent = 'Falta ' + faltan.join(', ') + '.';
+      return;
+    }
+    if (d.get('fecha') < iso) {
+      error.textContent = 'Necesitamos 48 horas de antelación como mínimo. Elige una fecha posterior.';
+      fecha.focus();
+      return;
+    }
+    var p = String(d.get('fecha')).split('-');
+    var fechaTexto = p[2] + '/' + p[1] + '/' + p[0];
+    var lineas = d.getAll('linea');
+    var texto = [
+      'Hola, quiero pedir presupuesto de un display POMONA.',
+      'Fecha: ' + fechaTexto,
+      'Dirección de entrega: ' + String(d.get('direccion')).trim(),
+      'Me interesa: ' + (lineas.length ? lineas.join(', ') : 'por decidir'),
+      'Nombre: ' + String(d.get('nombre')).trim()
+    ];
+    var empresa = String(d.get('empresa')).trim();
+    var notas = String(d.get('notas')).trim();
+    if (empresa) texto.push('Empresa: ' + empresa);
+    if (notas) texto.push('Detalles: ' + notas);
+
+    var canal = e.submitter && e.submitter.value === 'email' ? 'email' : 'whatsapp';
+    if (canal === 'email') {
+      var asunto = 'Presupuesto POMONA · ' + fechaTexto;
+      window.location.href = 'mailto:' + EMAIL +
+        '?subject=' + encodeURIComponent(asunto) +
+        '&body=' + encodeURIComponent(texto.join('\r\n'));
+    } else {
+      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto.join('\n')), '_blank', 'noopener');
+    }
+  });
+})();
+</script>
+</body>
+</html>
