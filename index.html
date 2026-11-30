@@ -84,6 +84,12 @@
   .marca { display: inline-flex; align-items: center; text-decoration: none; }
   .marca img { height: 40px; width: auto; }
   @media (min-width: 760px) { header.sitio .marca img { height: 50px; } }
+  .marca-cabecera { flex-direction: column; align-items: center; gap: 4px; }
+  .marca-cabecera .lema {
+    font: 500 10.5px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase;
+    color: var(--oro-texto); white-space: nowrap; padding-left: .24em;
+  }
+  @media (min-width: 760px) { .marca-cabecera .lema { font-size: 12px; } }
   .marca .texto {
     font: 600 30px/1 var(--serif); letter-spacing: .08em; color: var(--oro);
   }
@@ -249,13 +255,14 @@
 
 <header class="sitio">
   <div class="wrap">
-    <a class="marca" href="#" aria-label="POMONA, inicio">
+    <a class="marca marca-cabecera" href="#" aria-label="POMONA, catering en display, inicio">
       <img src="assets/logo.png" alt="POMONA" onerror="this.outerHTML='<span class=&quot;texto&quot;>POMONA</span>'">
+      <span class="lema">Catering en display</span>
     </a>
     <nav aria-label="Principal">
       <a class="enlace" href="#que-lleva">Los displays</a>
       <a class="enlace" href="#como-se-pide">Cómo se pide</a>
-      <a class="boton" href="#presupuesto"><span class="solo-escritorio">Pide </span>Presupuesto</a>
+      <a class="boton" href="#presupuesto"><span class="solo-escritorio">Pide&nbsp;</span>Presupuesto</a>
     </nav>
   </div>
 </header>
